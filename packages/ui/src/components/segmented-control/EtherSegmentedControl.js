@@ -40,7 +40,7 @@ export class EtherSegmentedControl extends LitElement {
 
     constructor() {
         super();
-        this.type = 'default';
+        this.type = 'monochrome';
         this.default = '0';
         this._value = undefined;
         this._selectedIndex = 0;
