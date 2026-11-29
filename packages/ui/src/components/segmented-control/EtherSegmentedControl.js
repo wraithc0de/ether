@@ -28,10 +28,10 @@ export class EtherSegmentedControl extends LitElement {
          */
         type: { type: String, reflect: true },
         /**
-         * The index of the default option.
+         * The index or value of the default option.
          */
         default: { type: String },
-        value: { type: String, reflect: true },
+        value: { type: String, reflect: true, noAccessor: true },
         /** @ignore */
         _selectedIndex: { state: true }
     };
@@ -42,13 +42,33 @@ export class EtherSegmentedControl extends LitElement {
         super();
         this.type = 'default';
         this.default = '0';
-        this.value = undefined;
+        this._value = undefined;
         this._selectedIndex = 0;
         this._initialized = false;
 
         this._resizeObserver = new ResizeObserver(() => {
             this._updateIndicator();
         });
+    }
+
+    get value() {
+        return this._value;
+    }
+
+    set value(newVal) {
+        const oldVal = this._value;
+        if (oldVal === newVal) return;
+
+        this._value = newVal;
+        this.requestUpdate('value', oldVal);
+
+        // only sync and emit if buttons are already slotted (skips initial HTML attribute parsing
+        const i = this._resolveIndex(newVal);
+        if (i !== -1 && i !== this._selectedIndex) {
+            this._selectedIndex = i;
+            this._syncState();
+            this._emitChange(i);
+        }
     }
 
     disconnectedCallback() {
@@ -64,33 +84,26 @@ export class EtherSegmentedControl extends LitElement {
     get _indicator() {
         return this.renderRoot?.querySelector('.indicator');
     }
-    // helper to get value, falls back to index
+
+    // Helper to get value, falls back to index
     _getButtonValue(btn, i) {
         return btn.getAttribute('value') ?? String(i);
     }
 
     _resolveIndex(target) {
         if (target === undefined || target === null || !this._buttons.length) return -1;
-        // try matching by explicit value attribute first
+        // try matching by explicit value attr first
         const byValue = this._buttons.findIndex(btn => btn.getAttribute('value') === String(target));
         if (byValue !== -1) return byValue;
-        // fallback if target is valid index
+        // fallback to index
         const num = Number(target);
         if (!Number.isNaN(num) && Number.isInteger(num) && this._buttons[num]) return num;
-        // if nah dip
         return -1;
     }
 
     willUpdate(changedProperties) {
-        // if value changed externally (e.g. ctrl.value = 'light' or initial html attr)
-        if (changedProperties.has('value') && this.value !== undefined) {
-            const i = this._resolveIndex(this.value);
-            if (i !== -1 && i !== this._selectedIndex) {
-                this._selectedIndex = i;
-                this._syncState();
-            }
-        } // fallback to default index if no value was provided
-        else if (changedProperties.has('default') && this.value === undefined) {
+        // fallback to default index if no value provided
+        if (changedProperties.has('default') && this._value === undefined) {
             const i = this._resolveIndex(this.default);
             if (i !== -1) this._selectedIndex = i;
         }
@@ -103,28 +116,65 @@ export class EtherSegmentedControl extends LitElement {
             btn.onclick = () => this._selectIndex(i);
             this._resizeObserver.observe(btn);
         });
-        // resolve initial index from value first, otherwise default
-        const initialTarget = this.value !== undefined ? this.value : this.default;
+
+        // initial index from value first, otherwise default
+        const initialTarget = this._value !== undefined ? this._value : this.default;
         const resolved = this._resolveIndex(initialTarget);
         if (resolved !== -1) this._selectedIndex = resolved;
-        // make sure this.value stays accurate on initial load
-        if (this._buttons[this._selectedIndex] && this.value === undefined) {
-            this.value = this._getButtonValue(this._buttons[this._selectedIndex], this._selectedIndex);
+
+        // ensure this._value stays accurate on initial load
+        if (this._buttons[this._selectedIndex] && this._value === undefined) {
+            const oldVal = this._value;
+            this._value = this._getButtonValue(this._buttons[this._selectedIndex], this._selectedIndex);
+            this.requestUpdate('value', oldVal);
         }
 
         this._syncState();
+    }
+
+    _handleKeyDown(e) {
+        const buttons = this._buttons;
+        if (!buttons.length) return;
+
+        let nextIndex = this._selectedIndex;
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            nextIndex = (this._selectedIndex + 1) % buttons.length;
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            nextIndex = (this._selectedIndex - 1 + buttons.length) % buttons.length;
+        } else if (e.key === 'Home') {
+            e.preventDefault();
+            nextIndex = 0;
+        } else if (e.key === 'End') {
+            e.preventDefault();
+            nextIndex = buttons.length - 1;
+        } else {
+            return;
+        }
+
+        this._selectIndex(nextIndex);
+        buttons[nextIndex].focus();
     }
 
     _selectIndex(i) {
         if (i == this._selectedIndex || !this._buttons[i]) return;
 
         this._selectedIndex = i;
-        this.value = this._getButtonValue(this._buttons[i], i);
+        const oldVal = this._value;
+        this._value = this._getButtonValue(this._buttons[i], i);
+        this.requestUpdate('value', oldVal);
+
         this._syncState();
+        this._emitChange(i);
+    }
+
+    _emitChange(i) {
         this.dispatchEvent(
             new CustomEvent('eu-change', {
                 detail: {
-                    value: this.value,
+                    value: this._value,
                     index: i,
                     button: this._buttons[i]
                 },
@@ -162,7 +212,7 @@ export class EtherSegmentedControl extends LitElement {
 
     render() {
         return html`
-            <div class="track" role="radiogroup">
+            <div class="track" role="radiogroup" @keydown=${this._handleKeyDown}>
                 <div class="indicator"></div>
                 <slot @slotchange=${this._handleSlotChange}></slot>
             </div>

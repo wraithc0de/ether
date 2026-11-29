@@ -48,8 +48,8 @@ export const styles = css`
     }
     
     :host([type="secondary"]) {
-        --_border-thickness: 0;
-        --_bg-base: var(--eu-secondary);
+        --_bg-base: color-mix(in oklch, var(--eu-btn-bg, var(--eu-secondary)) 40%, transparent);
+        --_border-color: var(--eu-secondary);
     }
 
     :host([type="ghost"]) {

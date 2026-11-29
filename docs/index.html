@@ -22,7 +22,7 @@
         <eu-nav type="top">
             <eu-logo src="">Ether</eu-logo>
             <eu-spacer></eu-spacer>
-            <eu-segmented-control default="system" type="monochrome">
+            <eu-segmented-control default="system" type="monochrome" id="theme-switcher">
                 <button value="light"><eu-icon>sun</eu-icon></button>
                 <button value="system"><eu-icon>gear</eu-icon></button>
                 <button value="dark"><eu-icon>moon</eu-icon></button>
@@ -72,5 +72,12 @@
                 <!-- Table of contents -->
             </eu-toc>
         </eu-layout>
+
+        <script>
+            const ctrl = document.getElementById('theme-switcher');
+            ctrl.addEventListener('eu-change', (e) => {
+                document.documentElement.dataset.theme = e.detail.value;
+            });
+        </script>
     </body>
 </html>

@@ -18,9 +18,4 @@ export const base = css`
         pointer-events: none;
         cursor: not-allowed;
     }
-
-    :host(:focus-visible) {
-        outline: none;
-        box-shadow: var(--eu-focus-ring, 0 0 0 3px blue)
-    }
 `;
