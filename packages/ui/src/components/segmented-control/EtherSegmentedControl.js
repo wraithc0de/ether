@@ -56,20 +56,31 @@ export class EtherSegmentedControl extends LitElement {
     }
 
     set value(newVal) {
+        const i = this._resolveIndex(newVal);
+
+        // if buttons are slotted and found a valid match, normalize to the button value
+        if (i !== -1) {
+            const resolvedVal = this._getButtonValue(this._buttons[i], i);
+            const oldVal = this._value;
+            if (oldVal === resolvedVal && i === this._selectedIndex) return;
+
+            this._value = resolvedVal;
+            this.requestUpdate('value', oldVal);
+            if (i !== this._selectedIndex) {
+                this._selectedIndex = i;
+                this._syncState();
+                this._emitChange(i);
+            }
+            return;
+        }
+
+        // fallback before slotchange runs (initial HTML attribute parsing)
         const oldVal = this._value;
         if (oldVal === newVal) return;
-
         this._value = newVal;
         this.requestUpdate('value', oldVal);
-
-        // only sync and emit if buttons are already slotted (skips initial HTML attribute parsing
-        const i = this._resolveIndex(newVal);
-        if (i !== -1 && i !== this._selectedIndex) {
-            this._selectedIndex = i;
-            this._syncState();
-            this._emitChange(i);
-        }
     }
+
 
     disconnectedCallback() {
         super.disconnectedCallback();
@@ -85,7 +96,7 @@ export class EtherSegmentedControl extends LitElement {
         return this.renderRoot?.querySelector('.indicator');
     }
 
-    // Helper to get value, falls back to index
+    // helper to get value, falls back to index
     _getButtonValue(btn, i) {
         return btn.getAttribute('value') ?? String(i);
     }
