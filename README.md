@@ -2,10 +2,15 @@
 
 A lightweight library of reusable web components and icons for building consistent, interactive UIs.
 
+## Why I made it
+I have yet to find a web components library that's easy to use and isn't super bloated, so I decided to make my own (also as an excuse to learn Lit and other web component things).
+
 # Demo
 
 - A work-in-progress documentation site built using Ether can be found at https://etherui.surge.sh/docs. Don't consider this the shipment product, use the codepen below instead.
 - You can also tinker with it at the [codepen](https://codepen.io/editor/wraithc0de/pen/01a21f9b-8319-77be-91b0-5e7f0e0874f3).
+
+![screenshot of package working](image.png)
 
 # Getting started
 
@@ -102,9 +107,9 @@ packages/icons/dist/
 ├── fonts/
 │   ├── ether-icons.woff
 │   └── ether-icons.woff2
-├── ether-icons.json
-└── preview/
-    └── index.html
+├── preview/
+│   └── index.html
+└── ether-icons.json 
 ```
 
 ### UI Package
