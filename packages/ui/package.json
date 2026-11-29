@@ -5,7 +5,7 @@
   "main": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
-    "./cdn": "./dist/cdn.js",
+    "./dist": "./dist/index.js",
     "./divider": "./src/components/divider/ether-divider.js"
   },
   "scripts": {
