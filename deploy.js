@@ -1,5 +1,11 @@
 import fs from "node:fs/promises";
-import { spawn } from "node:child_process";
+import { spawn, execSync } from "node:child_process";
+
+console.log("building icons");
+execSync("npm run build --workspace @ether/icons", { stdio: "inherit" });
+
+console.log("building ui");
+execSync("npm run build --workspace @ether/ui", { stdio: "inherit" });
 
 console.log("cloning dist files: icons");
 await fs.mkdir("cdn/icons", { recursive: true });
@@ -26,12 +32,5 @@ console.log("getting domain");
 const domain = (await fs.readFile("CNAME", "utf8")).trim();
 
 console.log("deploying to " + domain);
-const surge = spawn("surge", ["./", domain], { stdio: "inherit", shell: true });
-
-surge.on('close', (code) => {
-    if (code === 0) {
-        console.log("deployed")
-    } else {
-        console.error("Failed with code ", code);
-    };
-})
+execSync(`surge ./ ${domain}`, { stdio: "inherit" });
+console.log("deployed");

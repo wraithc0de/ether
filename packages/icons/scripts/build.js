@@ -53,12 +53,6 @@ async function build() {
         fs.readFileSync(cssPath, 'utf8').replace('line-height: 1;', 'line-height: 1;\n  vertical-align: -0.125em;')
     );
 
-    // put compiled assets into site's icons page as well
-    console.log('syncing with site');
-    fs.cpSync(path.join(DIST_DIR, 'fonts'), path.join(SITE_ICONS_DIR, 'fonts'), { recursive: true });
-    fs.cpSync(path.join(DIST_DIR, 'css'), path.join(SITE_ICONS_DIR, 'css'), { recursive: true });
-    fs.copyFileSync(path.join(DIST_DIR, 'ether-icons.json'), path.join(SITE_ICONS_DIR, 'ether-icons.json'));
-
     console.log('done');
 }
 
