@@ -56,7 +56,7 @@ A linear set of two or more mutually exclusive options with an active indicator.
 Its options must be buttons with an optional `value` attribute, supporting names or numbers.
 
 ## Icon `<eu-icon>`
-Displays an icon by name, for example `<eu-icon>check</eu-icon>`. The icon font stylesheet must also be loaded. See the [icons json file](./cdn/icons/ether-icons.json) for currently available icons - I'll make a proper icon browser in the future.
+Displays an icon by name, for example `<eu-icon>check</eu-icon>`. The icon font stylesheet must also be loaded. See the [icons page](https://etherui.surge.sh/icons/) for currently available icons - I'll make a proper icon browser in the future.
 
 # Tokens
 Global Ether variables for spacing, colors, and timing.
