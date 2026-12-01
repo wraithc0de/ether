@@ -7,8 +7,8 @@ I have yet to find a web components library that's easy to use and isn't super b
 
 # Demo
 
-- A work-in-progress documentation site built using Ether can be found at https://etherui.surge.sh/docs. Don't consider this the shipment product, use the codepen below instead.
-- You can also tinker with it at the [codepen](https://codepen.io/editor/wraithc0de/pen/01a21f9b-8319-77be-91b0-5e7f0e0874f3).
+- A work-in-progress documentation site built using Ether can be found at https://etherui.surge.sh/docs.
+- You can also tinker with a demo at the [codepen](https://codepen.io/editor/wraithc0de/pen/01a21f9b-8319-77be-91b0-5e7f0e0874f3).
 
 ![screenshot of package working](image.png)
 
@@ -19,10 +19,10 @@ The package has not been published to package providers yet, but will be once co
 Load Ether's UI bundle and styles, plus the font stylesheet if you plan to use `<eu-icon>`:
 
 ```html
-<link rel="stylesheet" href="https://etherui.surge.sh/packages/ui/dist/styles/index.css">
-<script type="module" src="https://etherui.surge.sh/packages/ui/dist/index.js"></script>
+<link rel="stylesheet" href="https://etherui.surge.sh/cdn/ui/ether.min.css">
+<script type="module" src="https://etherui.surge.sh/cdn/ui/ether.min.js"></script>
 
-<link rel="stylesheet" href="https://etherui.surge.sh/packages/icons/dist/css/ether-icons.css">
+<link rel="stylesheet" href="https://etherui.surge.sh/cdn/icons/ether-icons.min.css">
 ```
 
 # Components
@@ -56,7 +56,7 @@ A linear set of two or more mutually exclusive options with an active indicator.
 Its options must be buttons with an optional `value` attribute, supporting names or numbers.
 
 ## Icon `<eu-icon>`
-Displays an icon by name, for example `<eu-icon>check</eu-icon>`. The icon font stylesheet must also be loaded. See the [icon preview](./packages/icons/dist/preview/index.html) page for currently available icons - I'll make a proper icon browser in the future.
+Displays an icon by name, for example `<eu-icon>check</eu-icon>`. The icon font stylesheet must also be loaded. See the [icons json file](./cdn/icons/ether-icons.json) for currently available icons - I'll make a proper icon browser in the future.
 
 # Tokens
 Global Ether variables for spacing, colors, and timing.
