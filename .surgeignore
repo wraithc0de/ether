@@ -1,3 +1,10 @@
 node_modules
 package.json
 package-lock.json
+packages
+CNAME
+image.png
+README.md
+deploy.js
+codepen.html
+.gitignore
