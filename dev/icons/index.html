@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="/packages/icons/dist/css/ether-icons.css">
+
+        <link rel="stylesheet" href="/packages/ui/src/styles/index.css">
+        <script type="module" src="/packages/ui/src/index.js"></script>
+        
+        <style>
+            body {display: flex; flex-wrap: wrap; height: auto;}
+            div {
+                font-family: sans-serif;
+                background: var(--eu-surface);
+                aspect-ratio: 1/1;
+                height: 10rem;
+                margin: var(--eu-space-2);
+                padding: var(--eu-space-4);
+                border-radius: var(--eu-radius-sm);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: var(--eu-space-2);
+
+                eu-icon {
+                    font-size: var(--eu-size-lg);
+                }
+
+                span {
+                    color: var(--eu-text-muted);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <script type="module">
+            async function getJSON() {
+                try {
+                    const response = await fetch("/cdn/icons/ether-icons.json");
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+            const a = await getJSON();
+            Object.keys(a).forEach(name => {
+                const display = document.createElement("div");
+                display.innerHTML = `
+                    <eu-icon>${name}</eu-icon>
+                    <span>${name}</span>
+                `;
+                document.body.appendChild(display);
+            });
+        </script>
+    </body>
+</html>
