@@ -25,7 +25,7 @@ export class EtherDivider extends LitElement {
         orientation: { type: String },
         /**
          * Renders the divider as a dashed line instead of solid.
-         * @type {boolean}
+         * @type { boolean }
          */
         dashed: { type: Boolean },
         /** @internal */

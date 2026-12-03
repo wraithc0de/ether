@@ -32,7 +32,17 @@ export class EtherButton extends LitElement {
          * Where the button content is anchored.
          * @type {'start' | 'center' | 'end' | 'between'}
          */
-        align: { type: String, reflect: true }
+        align: { type: String, reflect: true },
+        /**
+         * Reddens the button in its specified style.
+         * @type { boolean }
+         */
+        danger: { type: Boolean },
+        /**
+         * Appends a loader to the button.
+         * @type { boolean }
+         */
+        loading: { type: Boolean }
     }
 
     static styles = [base, styles];
