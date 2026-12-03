@@ -35,7 +35,8 @@ pages.forEach(async (page) => {
     let pc = await fs.readFile(devPage, "utf8");
     pc = pc.replaceAll("/packages/ui/src/index.js", "/cdn/ui/ether.min.js")
            .replaceAll("/packages/ui/src/styles/index.css", "/cdn/ui/ether.min.css")
-           .replaceAll("/packages/icons/dist/css/ether-icons.css", "/cdn/icons/ether-icons.min.css");
+           .replaceAll("/packages/icons/dist/css/ether-icons.css", "/cdn/icons/ether-icons.min.css")
+           .replace(/<script\s+type=["']importmap["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
     await fs.writeFile(page, pc, "utf8");
 });
 
