@@ -24,7 +24,7 @@ c = c.replaceAll('url("../fonts', 'url(".')    // fix font paths
 await fs.writeFile("cdn/icons/ether-icons.min.css", c, "utf8");
 
 console.log("\x1b[1mCLONING DIST FILES - UI\x1b[0m");
-await fs.mkdir("cdn/ui", { recursive: true });
+await fs.mkdir("cdn/ui", { recursive: true }); 
 await fs.copyFile("packages/ui/dist/index.js", "cdn/ui/ether.min.js");
 await fs.copyFile("packages/ui/dist/styles/index.css", "cdn/ui/ether.min.css");
 
