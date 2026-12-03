@@ -9,11 +9,12 @@
         <script type="importmap">
             {
                 "imports": {
-                    "lit": "https://cdn.jsdelivr.net/npm/lit@3.3.3/+esm"
+                    "lit": "/dev/assets/lit-3.3.3.bundle.js"
                 }
             }
         </script>
         <script type="module" src="/packages/ui/src/index.js"></script>
+        <script type="module" src="/dev/assets/lit-3.3.3.bundle.js"></script>
         <style>
             body { margin: 0; height: 100vh; width: 100vw; font-family: sans-serif; display: flex; flex-direction: column; gap: 0; align-items: center;}
             eu-button:not([type="flush"]) {width: 50%;}
@@ -49,6 +50,8 @@
 
         <eu-button type="secondary" onclick="ctrl.value = '0'">Set segmented control value to "0"</eu-button>
         <eu-button type="secondary" onclick="ctrl.value = 'dark'">Set segmented control value to "dark"</eu-button>
+
+        <eu-loader></eu-loader>
         
         <script>
             const ctrl = document.querySelector('eu-segmented-control');
