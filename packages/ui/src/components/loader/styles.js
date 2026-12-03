@@ -5,6 +5,7 @@ export const styles = css`
         position: relative;
         height: 1em;
         width: 1em;
+        color: currentColor;
     }
 
     svg {

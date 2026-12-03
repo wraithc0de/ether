@@ -45,21 +45,40 @@ export const styles = css`
         --_border-thickness: 0;
         --_bg-base: var(--eu-primary);
         --_color: var(--eu-bg);
+
+        &:host([danger]) {
+            --_bg-base: var(--eu-danger);
+        }
     }
     
     :host([type="secondary"]) {
         --_bg-base: color-mix(in oklch, var(--eu-btn-bg, var(--eu-secondary)) 40%, transparent);
         --_border-color: var(--eu-secondary);
+
+        &:host([danger]) {
+            --_color: var(--eu-danger);
+            --_bg-base: color-mix(in oklch, var(--eu-danger) 20%, transparent);
+            --_border-color: var(--eu-danger);
+        }
     }
 
     :host([type="ghost"]) {
         --_bg-base: transparent;
         --_border-color: var(--eu-separation);
         --_border-style: dashed;
+
+        &:host([danger]) {
+            --_border-color: var(--eu-danger);
+            --_color: var(--eu-danger);
+        }
     }
 
     :host([type="subtle"]) {
         --_bg-base: transparent;
+
+        &:host([danger]) {
+            --_color: var(--eu-danger);
+        }
     }
 
     :host([type="flush"]) {
@@ -67,5 +86,9 @@ export const styles = css`
         --_margin: 0;
         --_radius: 0;
         --_width: 100%;
+
+        &:host([danger]) {
+            --_color: var(--eu-danger);
+        }
     }
 `;

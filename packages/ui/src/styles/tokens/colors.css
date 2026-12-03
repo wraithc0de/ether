@@ -10,6 +10,9 @@
     --eu-secondary: light-dark(#74bbf1, #0e558b);
     --eu-accent: light-dark(#0588e6, #199cfa);
     --eu-hover-dir: light-dark(#000000, #ffffff);
+    --eu-success: light-dark(#4ec157, #327631);
+    --eu-danger: light-dark(#ec5e5e, #bf3b3b);
+    --eu-warning: light-dark(#d5ac44, #956e09);
 }
 
 :root[data-theme="light"] {
