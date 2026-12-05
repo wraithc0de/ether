@@ -1,0 +1,8 @@
+{
+  // Replace this with your exact project name in the Cloudflare dashboard
+  "name": "your-project-name",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "."
+  }
+}
