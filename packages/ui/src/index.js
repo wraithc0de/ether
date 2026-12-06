@@ -4,3 +4,4 @@ export * from './components/button/ether-button.js';
 export * from './components/segmented-control/ether-segmented-control.js';
 export * from './components/loader/ether-loader.js';
 export * from './components/toggle/ether-toggle.js';
+export * from './components/callout/ether-callout.js';
