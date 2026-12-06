@@ -1,6 +1,15 @@
 import { LitElement, html, css } from 'lit';
 import { base } from '../../styles/base.js';
+import '../icon/ether-icon.js';
 import { styles } from './styles.js';
+
+const typeIcons = {
+    success: "check",
+    warning: "link",
+    danger: "alert",
+    note: "info",
+    tip: "lightbulb"
+};
 
 /**
  * Description placeholder.
@@ -20,32 +29,67 @@ export class EtherCallout extends LitElement {
          * The text content in the header of the callout.
          * @type { string }
          */
-        title: { type: String, reflect: true },
-        /**
-         * The color of the callout.
-         * @type { string }
-         */
-        color: { type: String, reflect: true }
+        title: { type: String, reflect: true }
     };
 
     static styles = [base, styles];
 
     constructor() {
         super();
-        this.type = 'note';
-        this.title = 'Note';
-        this.color = 'var(--eu-accent)';
+        this._defaultIcon = null;
+        this._defaultIconName = null;
+        this._onIconSlotChange = () => this._syncPresetIcon();
+    }
+
+    firstUpdated() {
+        this.renderRoot.querySelector('slot[name="icon"]').addEventListener('slotchange', this._onIconSlotChange);
+        this._syncPresetIcon();
+    }
+
+    updated(changedProperties) {
+        if (changedProperties.has('type')) {
+            this._syncPresetIcon();
+        }
+    }
+
+    _syncPresetIcon() {
+        const hasCustomIcon = Array.from(this.children).some(child => child.slot === 'icon' && child !== this._defaultIcon);
+
+        if (hasCustomIcon) {
+            this._defaultIcon?.remove();
+            this._defaultIcon = null;
+            this._defaultIconName = null;
+            return;
+        }
+
+        const iconName = typeIcons[this.type] || typeIcons.note;
+        if (this._defaultIconName === iconName && this._defaultIcon?.isConnected) {
+            return;
+        }
+
+        this._defaultIcon?.remove();
+        this._defaultIcon = document.createElement('eu-icon');
+        this._defaultIcon.slot = 'icon';
+        this._defaultIcon.textContent = iconName;
+        this.append(this._defaultIcon);
+        this._defaultIconName = iconName;
+    }
+
+    _renderTitle() {
+        return this.title || this.type.substring(0, 1).toUpperCase() + this.type.substring(1);
     }
 
     render() {
         return html`
-            <header>
+            <div class="wrapper">
+                <header>
                 <slot name="icon"></slot>
-                <b class="title">${this.title}</b>
-            </header>
-            <main>
-                <slot></slot>
-            </main>
+                    <b class="title">${this._renderTitle()}</b>
+                </header>
+                <main>
+                    <slot></slot>
+                </main>
+            </div>
         `;
     }
 }
