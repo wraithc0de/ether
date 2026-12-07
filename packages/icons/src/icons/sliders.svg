@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg width="24" height="24" version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+ <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="11.6" stroke-width="2">
+  <path d="m7.9996 5.9599a2 2 0 0 1-1.9582 2.0397 2 2 0 0 1-2.0409-1.9569 2 2 0 0 1 1.9556-2.0422 2 2 0 0 1 2.0435 1.9542"/>
+  <path d="m20 11.96a2 2 0 0 1-1.9582 2.0397 2 2 0 0 1-2.0409-1.9569 2 2 0 0 1 1.9556-2.0422 2 2 0 0 1 2.0435 1.9542"/>
+  <path d="m13 17.96a2 2 0 0 1-1.9582 2.0397 2 2 0 0 1-2.0409-1.9569 2 2 0 0 1 1.9556-2.0422 2 2 0 0 1 2.0435 1.9542"/>
+  <path d="m4 18h5"/>
+  <path d="m13 18h7"/>
+  <path d="m16 12h-12"/>
+  <path d="m8 6h12"/>
+ </g>
+</svg>

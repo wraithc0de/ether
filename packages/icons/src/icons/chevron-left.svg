@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="24"
+   height="24"
+   viewBox="0 0 24 24"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="workingDocument29postwohto.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="false"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="32"
+     inkscape:cx="10.890625"
+     inkscape:cy="12.640625"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="2552"
+     inkscape:window-y="888"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer2">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="0.5"
+       spacingy="0.5"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="2"
+       enabled="true"
+       visible="true" />
+    <sodipodi:guide
+       position="5.0025485,21"
+       orientation="0,13.994903"
+       id="guide84"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="21,18.997452"
+       orientation="13.994903,0"
+       id="guide85"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="18.997452,3"
+       orientation="0,-13.994903"
+       id="guide86"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="3,5.002548"
+       orientation="-13.994903,0"
+       id="guide87"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="19,0"
+       orientation="-5,0"
+       id="guide88"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="19,5"
+       orientation="0,5"
+       id="guide89"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="24,19"
+       orientation="14,-24"
+       id="guide90"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="0,19"
+       orientation="14,24"
+       id="guide91"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="19,0"
+       orientation="-24,-14"
+       id="guide92"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="5,0"
+       orientation="-24,14"
+       id="guide93"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="0,24"
+       orientation="24,24"
+       id="guide94"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="0,0"
+       orientation="-24,24"
+       id="guide95"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="4.0025485,20"
+       orientation="0,15.994903"
+       id="guide96"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="22,17.997452"
+       orientation="11.994903,0"
+       id="guide97"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="19.997452,4"
+       orientation="0,-15.994903"
+       id="guide98"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="2,6.002548"
+       orientation="-11.994903,0"
+       id="guide99"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="6.0025485,22"
+       orientation="0,11.994903"
+       id="guide100"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="20,19.997452"
+       orientation="15.994903,0"
+       id="guide101"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="17.997452,2"
+       orientation="0,-11.994903"
+       id="guide102"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="4,4.002548"
+       orientation="-15.994903,0"
+       id="guide103"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <filter
+       id="selectable_hidder_filter"
+       width="1"
+       height="1"
+       x="0"
+       y="0"
+       style="color-interpolation-filters:sRGB;"
+       inkscape:label="LPE boolean visibility">
+      <feComposite
+         id="boolops_hidder_primitive"
+         result="composite1"
+         operator="arithmetic"
+         in2="SourceGraphic"
+         in="BackgroundImage" />
+    </filter>
+    <inkscape:path-effect
+       effect="bool_op"
+       operand-path=""
+       id="path-effect42"
+       is_visible="true"
+       lpeversion="1"
+       operation="cut-both"
+       swap-operands="false"
+       filltype-this="from-curve"
+       filter=""
+       filltype-operand="from-curve" />
+    <filter
+       id="mask-powermask-path-effect45_inverse"
+       inkscape:label="filtermask-powermask-path-effect45"
+       style="color-interpolation-filters:sRGB"
+       height="100"
+       width="100"
+       x="-50"
+       y="-50">
+      <feColorMatrix
+         id="mask-powermask-path-effect45_primitive1"
+         values="1"
+         type="saturate"
+         result="fbSourceGraphic" />
+      <feColorMatrix
+         id="mask-powermask-path-effect45_primitive2"
+         values="-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 0 0 0 1 0 "
+         in="fbSourceGraphic" />
+    </filter>
+  </defs>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="icon">
+    <path
+       style="fill:none;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:11.6"
+       d="m 8.5,12 6,-6 -6,6 6,6"
+       id="path13"
+       sodipodi:nodetypes="cccc" />
+  </g>
+</svg>

@@ -4,10 +4,10 @@ import '../icon/ether-icon.js';
 import { styles } from './styles.js';
 
 const typeIcons = {
-    success: "check",
+    success: "check-circle",
     warning: "link",
-    danger: "alert",
-    note: "info",
+    danger: "alert-triangle",
+    note: "info-circle",
     tip: "lightbulb"
 };
 
