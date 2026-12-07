@@ -35,14 +35,36 @@ A customizable button-type element.
 | `type`    | `primary` (default) `secondary` `ghost` `subtle` `flush` |
 | `align`   | `start` `center` (default) `end` `between` |
 
+## Callout `<eu-callout>`
+A highlighted box used to draw attention to specific information.
+
+| Attribute | Supported Values |
+|-----------|------------------|
+| `type`    | `success`, `warning`, `danger`, `note`, `tip` |
+| `title`   | Any string. |
+
+| Slot      | Purpose/Usage |
+|-----------|---------------|
+| default/none | Callout content, supports rich elements as well as plain text.
+| `icon` | Used to override the default icon mapped to the specified type. Can be any named icon from Ether Icons. |
+
 ## Divider `<eu-divider>`
-A visual separator line used to divide content horizontally or vertically.<br>
-Optional slotted text displays in the center of the divider.
+A visual separator line used to divide content horizontally or vertically.
 
 | Attribute | Supported Values |
 |-----------|------------------|
 | `orientation` | `horizontal` (default) `vertical` |
 | `dashed` | Exclude for solid style. |
+
+| Slot | Purpose/Usage |
+|------|---------------|
+| default | Must be plain text, displays in center of divider. |
+
+## Icon `<eu-icon>`
+Displays an icon by name, for example `<eu-icon>check</eu-icon>`. The icon font stylesheet must also be loaded. See the [icons page](https://etherui.surge.sh/icons/) for currently available icons - I'll make a proper icon browser in the future.
+
+## Loader `<eu-loader>`
+Displays a loading spinner. Does not currently support multiple types.
 
 ## Segmented Control `<eu-segmented-control>`
 A linear set of two or more mutually exclusive options with an active indicator.
@@ -55,8 +77,8 @@ A linear set of two or more mutually exclusive options with an active indicator.
 
 Its options must be buttons with an optional `value` attribute, supporting names or numbers.
 
-## Icon `<eu-icon>`
-Displays an icon by name, for example `<eu-icon>check</eu-icon>`. The icon font stylesheet must also be loaded. See the [icons page](https://etherui.surge.sh/icons/) for currently available icons - I'll make a proper icon browser in the future.
+## Toggle `<eu-toggle>`
+A binary on/off switch.
 
 # Tokens
 Global Ether variables for spacing, colors, and timing.
@@ -73,6 +95,9 @@ Global Ether variables for spacing, colors, and timing.
 | `--eu-secondary` | `light-dark(#74bbf1, #0e558b)` |
 | `--eu-accent` | `light-dark(#0588e6, #199cfa)` |
 | `--eu-hover-dir` | `light-dark(#000000, #ffffff)` |
+| `--eu-success` | `light-dark(#4ec157, #327631)` |
+| `--eu-danger` | `light-dark(#ec5e5e, #bf3b3b)` |
+| `--eu-warning` | `light-dark(#d5ac44, #956e09)` |
 | Scale & Sizing ||
 | `--eu-space-[0-8]` | `[0, 0.125, 0.25, 0.5, 0.75, 1, 1.5, 2, 4]rem` |
 | `--eu-size-[sm, md, lg]` | `[1.75, 2.25, 2.75]rem` |
