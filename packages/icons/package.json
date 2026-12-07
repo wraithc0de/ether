@@ -1,7 +1,19 @@
 {
-  "name": "@ether/icons",
-  "version": "0.1.0",
-  "type": "module",
+  "name": "@etherui/icons",
+  "version": "0.2.1",
+  "style": "./dist/css/ether-icons.css",
+  "exports": {
+    ".": "./dist/css/ether-icons.css",
+    "./css": "./dist/css/ether-icons.css",
+    "./fonts/*": "./dist/fonts/*"
+  },
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "node scripts/build.js"
   }
