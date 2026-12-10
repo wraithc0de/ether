@@ -15,7 +15,6 @@ import { styles } from './styles.js';
  * @cssprop [--eu-dv-length=80%] - Width (horizontal) or height (vertical) of the divider wrapper.
  * @cssprop [--eu-dv-margin=var(--eu-space-5)] - Outer spacing perpendicular to the divider line.
  */
-
 export class EtherDivider extends LitElement {
     static properties = {
         /**
