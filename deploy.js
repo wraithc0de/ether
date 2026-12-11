@@ -1,11 +1,12 @@
 import fs from "node:fs/promises";
 import { spawn, execSync } from "node:child_process";
+import { dirname } from "node:path";
 
 console.log("\x1b[1mBUILDING ICONS\x1b[0m");
-execSync("npm run build --workspace @ether/icons", { stdio: "inherit" });
+execSync("npm run build --workspace @etherui/icons", { stdio: "inherit" });
 
 console.log("\x1b[1mBUILDING UI\x1b[0m");
-execSync("npm run build --workspace @ether/ui", { stdio: "inherit" });
+execSync("npm run build --workspace @etherui/ui", { stdio: "inherit" });
 
 console.log("\x1b[1mCLONING DIST FILES - ICONS\x1b[0m");
 await fs.mkdir("cdn/icons", { recursive: true });
@@ -29,16 +30,17 @@ await fs.copyFile("packages/ui/dist/index.js", "cdn/ui/ether.min.js");
 await fs.copyFile("packages/ui/dist/styles/index.css", "cdn/ui/ether.min.css");
 
 console.log("\x1b[1mCLONING DEV PAGES TO ROOT\x1b[0m");
-let pages = ["docs/index.html", "icons/index.html", "404.html", "index.html"];
-pages.forEach(async (page) => {
+let pages = ["docs/index.html", "icons/index.html", "404.html", "index.html", "demo/index.html"];
+for (const page of pages) {
     let devPage = "dev/" + page;
     let pc = await fs.readFile(devPage, "utf8");
     pc = pc.replaceAll("/packages/ui/src/index.js", "/cdn/ui/ether.min.js")
            .replaceAll("/packages/ui/src/styles/index.css", "/cdn/ui/ether.min.css")
            .replaceAll("/packages/icons/dist/css/ether-icons.css", "/cdn/icons/ether-icons.min.css")
            .replace(/<script\s+type=["']importmap["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
+    await fs.mkdir(dirname(page), { recursive: true });
     await fs.writeFile(page, pc, "utf8");
-});
+}
 
 console.log("\x1b[0mGetting domain\x1b[0m");
 const domain = (await fs.readFile("CNAME", "utf8")).trim();

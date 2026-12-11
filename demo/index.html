@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ether UI Demo</title>
+
+        <link rel="stylesheet" href="/cdn/icons/ether-icons.min.css">
+
+        <link rel="stylesheet" href="/cdn/ui/ether.min.css">
+        <script type="module" src="/cdn/ui/ether.min.js"></script>
+        <style>
+            body { margin: 0; padding: var(--eu-space-4) var(--eu-space-8); height: 100vh; width: 100vw; font-family: sans-serif; display: flex; flex-direction: column; gap: var(--eu-space-4); align-items: center;}
+            eu-divider[dashed] {--eu-dv-length: 90%;}
+            div eu-button {width: 100%}
+            div div {width: 100%}
+        </style>
+    </head>
+    <body>
+        <div style="display: flex; gap: var(--eu-space-4); width: 50%;">
+            <div>
+                <eu-button type="primary" align="start" loading>Primary<br></eu-button>
+                <eu-button type="secondary">Secondary</eu-button>
+                <eu-button type="ghost" align="end">Ghost</eu-button>
+                <eu-button type="subtle" align="between">Subtle <eu-icon>ui-tree</eu-icon></eu-button>
+                <eu-button type="flush">Flush</eu-button>
+            </div>
+            <div>
+                <eu-button type="primary" align="start" danger>Dangerous Primary</eu-button>
+                <eu-button type="secondary" danger>Dangerous Secondary</eu-button>
+                <eu-button type="ghost" align="end" danger loading>Dangerous Ghost</eu-button>
+                <eu-button type="subtle" align="between" danger>Dangerous Subtle <eu-icon>ui-tree</eu-icon></eu-button>
+                <eu-button type="flush" danger>Dangerous Flush</eu-button>
+            </div>
+        </div>
+        
+        <eu-divider></eu-divider>
+        <eu-divider dashed>dashed divider, with text, custom width (see css)</eu-divider>
+        <div style="height: 120px; width: 100%; display: flex; align-items: center; flex-direction: column;">
+            <eu-divider orientation="vertical">vertical divider</eu-divider>
+        </div>
+        <div style="font-size: var(--eu-text-lg);">
+            <eu-icon>check</eu-icon>
+            <eu-icon>menu-hamburger</eu-icon>
+            <eu-icon>layout</eu-icon>
+            <eu-icon>moon-stars</eu-icon>
+            <eu-icon>link</eu-icon>
+            <eu-icon>download</eu-icon>
+        </div>
+        <eu-segmented-control default="system">
+            <button value="light"><eu-icon>sun</eu-icon> Light</button>
+            <button value="system"><eu-icon>gear</eu-icon></button>
+            <button value="dark"><eu-icon>moon</eu-icon></button>
+        </eu-segmented-control>
+
+        <eu-button type="secondary" onclick="ctrl.value = '0'">Set segmented control value to "0"</eu-button>
+        <eu-button type="secondary" onclick="ctrl.value = 'dark'">Set segmented control value to "dark"</eu-button>
+
+        <eu-loader style="font-size: var(--eu-size-tiny); margin-top: var(--eu-space-4)"></eu-loader>
+        <eu-toggle></eu-toggle>
+
+        <eu-callout type="success">
+            Successfully did a thing.
+        </eu-callout>
+
+        <eu-content-switcher label="Integration Options">
+            <div slot="pages" data-label="Javascript">
+                <eu-code>Javascript implementation</eu-code>
+            </div>
+            <div slot="pages" data-label="Typescript">
+                <eu-code>Typescript implementation</eu-code>
+            </div>
+        </eu-content-switcher>
+        
+        <script>
+            const ctrl = document.querySelector('eu-segmented-control');
+            ctrl.addEventListener('eu-change', (e) => {
+                document.documentElement.dataset.theme = e.detail.value;
+            });
+        </script>
+    </body>
+</html>
