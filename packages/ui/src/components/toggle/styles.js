@@ -8,6 +8,7 @@ export const styles = css`
         height: calc(1em + (var(--_padding) * 2) + (var(--_border-thickness) * 2));
         width: calc(2em + (var(--_padding) * 2) + (var(--_border-thickness) * 2));
         flex-shrink: 0;
+        border-radius: var(--eu-radius-full);
 
         --_border-color: var(--eu-toggle-border-color, var(--eu-separation));
         --_border-thickness: var(--eu-toggle-border-thickness, 1px);
