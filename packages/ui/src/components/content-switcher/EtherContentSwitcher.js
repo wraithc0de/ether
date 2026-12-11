@@ -62,6 +62,12 @@ export class EtherContentSwitcher extends LitElement {
         return this.renderRoot.querySelectorAll("[role='tab']");
     }
 
+    _handleKeyDown(e) {
+        if (!this._tabs.length) return;
+
+        
+    }
+
     render() {
         return html`
             <section aria-label="${this.label}">
@@ -72,7 +78,7 @@ export class EtherContentSwitcher extends LitElement {
                             const tabLabel = page.getAttribute('data-label') || `Option ${index + 1}`;
 
                             return html`
-                                <eu-button type="subtle" role="tab" part="tab" aria-selected=${isSelected} @click=${() => this._selectPage(index)}>${tabLabel}</eu-button>
+                                <eu-button @keydown=${this._handleKeyDown} type="subtle" role="tab" part="tab" aria-selected=${isSelected} @click=${() => this._selectPage(index)}>${tabLabel}</eu-button>
                             `;
                         })
                     }
