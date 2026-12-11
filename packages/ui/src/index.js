@@ -7,3 +7,4 @@ export * from './components/toggle/ether-toggle.js';
 export * from './components/callout/ether-callout.js';
 export * from './components/content-switcher/ether-content-switcher.js';
 export * from './components/card/ether-card.js';
+export * from './components/date-picker/ether-date-picker.js';

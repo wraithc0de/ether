@@ -4,16 +4,6 @@ export const styles = css`
     :host {
         display: flex;
         width: var(--_width);
-        align-items: center;
-        justify-content: center;
-        gap: var(--_gap);
-        cursor: pointer;
-        border: var(--_border);
-        border-radius: var(--_radius);
-        padding: var(--_padding);
-        background-color: var(--_bg-base);
-        color: var(--_color);
-        transition: background-color var(--_transition-length) ease;
         margin: var(--_margin);
 
         --_bg-base: var(--eu-btn-bg, var(--eu-primary));
@@ -31,7 +21,22 @@ export const styles = css`
         --_transition-length: var(--eu-btn-transition-length, var(--eu-transition));
     }
 
-    :host(:hover) {
+    button {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: var(--_gap);
+        cursor: pointer;
+        border: var(--_border);
+        border-radius: var(--_radius);
+        padding: var(--_padding);
+        background-color: var(--_bg-base);
+        color: var(--_color);
+        transition: background-color var(--_transition-length) ease;
+    }
+
+    button:hover {
         background-color: var(--_bg-hover);
     }
 

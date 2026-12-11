@@ -55,8 +55,10 @@ export class EtherButton extends LitElement {
 
     render() {
         return html`
-            <eu-loader ?hidden="${!this.loading}"></eu-loader>
-            <slot></slot>
+            <button>
+                <eu-loader ?hidden="${!this.loading}"></eu-loader>
+                <slot></slot>
+            </button>
         `;
     }
 }
