@@ -26,19 +26,22 @@ export class EtherDatePicker extends LitElement {
         let input;
         switch (this.inputType) {
             case 'button':
-                content = html`<eu-button type="secondary">${this.label}</eu-button>`;
+                input = html`<eu-button type="secondary">${this.label}</eu-button>`;
                 break;
             case 'input':
-                content = html`<span>fih</span>`;
+                input = html`<span>fih</span>`;
                 break;
             default:
-                content = html`<span>idle</span>`;
+                input = html`<span>idle</span>`;
         }
 
         return html`
-            <div>
+            <div class="input-wrapper">
                 ${input}
             </div>
+            <section>
+                
+            </section>
         `;
     }
 }

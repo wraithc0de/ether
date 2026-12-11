@@ -23,7 +23,6 @@ export const styles = css`
 
             [role="tab"] {
                 border-bottom: 1px solid transparent;
-                --eu-btn-margin: 0;
                 position: relative;
             
                 &[aria-selected="true"]::after {
