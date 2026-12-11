@@ -9,3 +9,12 @@ body {
 }
 
 :not(:defined) {appearance: none}
+
+:focus-visible {
+    outline: 1px solid var(--eu-focus-ring);
+    outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}

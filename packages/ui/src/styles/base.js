@@ -18,4 +18,13 @@ export const base = css`
         pointer-events: none;
         cursor: not-allowed;
     }
+
+    :focus-visible {
+        outline: 1px solid var(--eu-focus-ring);
+        outline-offset: 3px;
+    }
+
+    :focus:not(:focus-visible) {
+        outline: none;
+    }
 `;
