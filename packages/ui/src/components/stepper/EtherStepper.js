@@ -20,8 +20,9 @@ export class EtherStepper extends LitElement {
 
     render() {
         return html`
-            <eu-button type="subtle"><eu-icon>chevron-left</eu-icon></eu-button>
-            <eu-icon>chevron-left</eu-icon>
+            <eu-button type="subtle" aria-label="Decrement"><eu-icon>chevron-left</eu-icon></eu-button>
+            <eu-input aria-live="polite" aria-atomic="true" ></eu-input>
+            <eu-button type="subtle" aria-label="Increment"><eu-icon>chevron-right</eu-icon></eu-button>
         `;
     }
 }

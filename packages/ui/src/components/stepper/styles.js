@@ -1,5 +1,8 @@
 import { css } from 'lit';
 
 export const styles = css`
-    eu-icon {}
+    :host {
+        display: flex;
+        align-items: center;
+    }
 `;

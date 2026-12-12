@@ -9,3 +9,4 @@ export * from './components/content-switcher/ether-content-switcher.js';
 export * from './components/card/ether-card.js';
 export * from './components/date-picker/ether-date-picker.js';
 export * from './components/stepper/ether-stepper.js';
+export * from './components/input/ether-input.js';

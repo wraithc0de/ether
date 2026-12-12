@@ -17,12 +17,14 @@
         <style>
             body { margin: 0; padding: var(--eu-space-4) var(--eu-space-8); height: 100vh; width: 100vw; font-family: sans-serif; display: flex; flex-direction: column; gap: var(--eu-space-4); align-items: center;}
             eu-divider[dashed] {--eu-dv-length: 90%;}
-            div eu-button {width: 100%; }
+            .buttonscontainer {display: flex; gap: var(--eu-space-4); width: 50%;}
+            .buttonscontainer div {display: flex; flex-direction: column; gap: var(--eu-space-2);}
+            div eu-button {width: 100%;}
             div div {width: 100%}
         </style>
     </head>
     <body>
-        <div style="display: flex; gap: var(--eu-space-4); width: 50%;">
+        <div class="buttonscontainer">
             <div>
                 <eu-button type="primary" align="start" loading>Primary<br></eu-button>
                 <eu-button type="secondary">Secondary</eu-button>

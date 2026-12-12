@@ -20,6 +20,5 @@ export const styles = css`
         top: 100%;
         left: 0;
         border: 1px solid var(--_border);
-        padding: 20px;
     }
 `;

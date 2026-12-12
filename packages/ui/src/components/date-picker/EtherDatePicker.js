@@ -11,7 +11,7 @@ import { styles } from './styles.js';
 export class EtherDatePicker extends LitElement {
     static properties = {
         label: { type: String, reflect: true },
-        inputType: { type: String }
+        type: { type: String }
     };
 
     static styles = [base, styles];
@@ -19,12 +19,12 @@ export class EtherDatePicker extends LitElement {
     constructor() {
         super();
         this.label = '';
-        this.inputType = 'button';
+        this.type = 'button';
     }
 
     render() {
         let input;
-        switch (this.inputType) {
+        switch (this.type) {
             case 'button':
                 input = html`<eu-button type="secondary">${this.label}</eu-button>`;
                 break;
